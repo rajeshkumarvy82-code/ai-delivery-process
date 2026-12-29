@@ -1,0 +1,10 @@
+# Which applications depend on each other.
+# These are examples. Replace the names with real repositories and teams.
+# Nothing reads this file yet. The impact check will use it.
+repositories:
+  identity-hub:
+    owners: [identity-team]
+    dependents: [application-a]
+  application-a:
+    owners: [application-a-team]
+    depends_on: [identity-hub]

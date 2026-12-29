@@ -1,0 +1,92 @@
+name: Change unit
+description: Record one new capability, enhancement or bug fix
+title: "[CU] "
+labels: ["change-unit"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One change unit is the record of one change. Its ID is the issue number, so issue 12 is CU-012.
+        Do not include passwords, or personal or patient data.
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type
+      options:
+        - New capability
+        - Enhancement
+        - Bug fix
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What is needed, and why?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: Link to the approved requirement, recording or feedback
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options:
+        - Urgent production fix
+        - High
+        - Normal
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity (bugs only)
+      options:
+        - Not a bug
+        - Critical
+        - High
+        - Medium
+        - Low
+  - type: input
+    id: owner
+    attributes:
+      label: Owner
+      description: The person responsible for this change
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: How will we know it is done? Write one point on each line.
+      placeholder: "- The dashboard shows ..."
+    validations:
+      required: true
+  - type: input
+    id: repositories
+    attributes:
+      label: Affected repositories
+  - type: checkboxes
+    id: approvers
+    attributes:
+      label: Who must approve
+      description: See config/approval-rules.yml
+      options:
+        - label: Tech Lead
+        - label: QA
+        - label: Product Owner
+        - label: Domain expert
+  - type: input
+    id: release
+    attributes:
+      label: Target release
+  - type: textarea
+    id: links
+    attributes:
+      label: Links
+      description: PRs, Figma prototype and test evidence. Add these as the work progresses.

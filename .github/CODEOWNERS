@@ -1,0 +1,11 @@
+# People who must review changes to these files.
+# Replace the example names with real GitHub users or teams that have write
+# access, then remove the "#" at the start of each rule.
+# The last matching rule wins.
+
+# *                        your-org/tech-leads
+# /requirements/approved/  your-org/product-owners
+# /config/                 your-org/tech-leads
+# /.github/                your-org/tech-leads
+#
+# Put an "@" before each name when you add it.

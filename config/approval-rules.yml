@@ -1,0 +1,15 @@
+# Who must approve each type of change (PR Governance, Section 2).
+# Values: required, if_affected, no
+# Nothing reads this file yet. The approval check will use it.
+#
+# simple_correction: during the pilot, a developer confirms each AI correction.
+# shared_api_or_database: a shared API change also needs the owner of each dependent application.
+change_types:
+  simple_correction:        {developer: required, tech_lead: "no", qa: "no", product_owner: "no", domain_expert: "no"}
+  bug_fix:                  {tech_lead: required, qa: required, product_owner: if_affected, domain_expert: if_affected}
+  enhancement:              {tech_lead: required, qa: required, product_owner: required, domain_expert: if_affected}
+  new_capability:           {tech_lead: required, qa: required, product_owner: required, domain_expert: required}
+  design_or_screen:         {tech_lead: required, qa: required, product_owner: required, domain_expert: "no"}
+  business_rule:            {tech_lead: required, qa: required, product_owner: required, domain_expert: required}
+  shared_api_or_database:   {tech_lead: required, qa: required, product_owner: if_affected, domain_expert: "no"}
+  architecture_or_security: {tech_lead: required, qa: required, product_owner: if_affected, domain_expert: "no"}
